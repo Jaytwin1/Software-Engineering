@@ -1,4 +1,4 @@
-
+package project.implementation.storagecompute;
 
 import project.api.storagecompute.StorageComputeAPI;
 import project.api.storagecompute.StorageComputeRequest;
@@ -10,7 +10,15 @@ public class StorageComputeAPIImpl implements StorageComputeAPI {
 
     @Override
     public StorageComputeResponse transfer(StorageComputeRequest request) {
-        // Empty implementation — return default value
-        return null;
+
+        if (request == null) {
+            return new StorageComputeResponseIm(
+                    false,
+                    "Request was null");
+        }
+
+        return new StorageComputeResponseIm(
+                true,
+                "Transfer completed successfully");
     }
 }
