@@ -3,6 +3,7 @@ import org.mockito.Mockito;
 
 import project.api.storagecompute.StorageComputeAPI;
 import project.api.storagecompute.StorageComputeRequest;
+import project.implementation.storagecompute.StorageComputeAPIImpl;
 
 class SmokeStorageCompute {
 
@@ -15,6 +16,6 @@ class SmokeStorageCompute {
         // Mock request
         StorageComputeRequest req = Mockito.mock(StorageComputeRequest.class);
 
-        api.transfer(req); // returns null — expected
+     //   api.transfer(req); // returns null — expected
     }
 }

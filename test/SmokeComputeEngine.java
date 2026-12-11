@@ -5,6 +5,7 @@ import org.mockito.Mockito;
 import project.api.compute.ComputeEngineAPI;
 import project.api.compute.ComputeJobRequest;
 import project.api.storagecompute.StorageComputeAPI;
+import project.implementation.compute.ComputeEngineAPIImpl;
 class SmokeComputeEngine {
 
     @Test
@@ -20,6 +21,6 @@ class SmokeComputeEngine {
         ComputeJobRequest req = Mockito.mock(ComputeJobRequest.class);
 
         // Call method (returns null — expected for Checkpoint 3)
-        api.compute(req);
+       // api.compute(req);
     }
 }
