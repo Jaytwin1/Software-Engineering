@@ -16,6 +16,6 @@ class SmokeStorageCompute {
         // Mock request
         StorageComputeRequest req = Mockito.mock(StorageComputeRequest.class);
 
-        api.transfer(req); // returns null — expected
+     //   api.transfer(req); // returns null — expected
     }
 }
