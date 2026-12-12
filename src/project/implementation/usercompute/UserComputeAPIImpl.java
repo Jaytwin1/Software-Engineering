@@ -31,26 +31,26 @@ public class UserComputeAPIImpl implements UserComputeAPI {
 
     @Override
     public UserComputeResponse process(UserComputeRequest request) {
-if (request == null) {
-    return new UserComputeResponseIm(
+        if (request == null) {
+            return new UserComputeResponseIm(
             false,
             "Request cannot be null",
             null);
-}
+        }
 
-if (request.getSource() == null) {
-    return new UserComputeResponseIm(
+        if (request.getSource() == null) {
+            return new UserComputeResponseIm(
             false,
             "Input source cannot be null",
             null);
-}
+            }
 
-if (request.getEnd() == null) {
-    return new UserComputeResponseIm(
+        if (request.getEnd() == null) {
+            return new UserComputeResponseIm(
             false,
             "Output destination cannot be null",
             null);
-}
+        }
         try {
 
             String inputPath =
@@ -118,23 +118,19 @@ if (request.getEnd() == null) {
         return result;
     }
 
-  private void writeOutputFile(
-        String filePath,
-        int[] data) throws Exception {
+    private void writeOutputFile(String filePath,int[] data) throws Exception {
 
-    PrintWriter writer =
-            new PrintWriter(new File(filePath));
+    PrintWriter writer = new PrintWriter(new File(filePath));
 
-    for (int i = 0; i < data.length; i++) {
+        for (int i = 0; i < data.length; i++) {
 
-        if (i > 0) {
-            writer.print(",");
+            if (i > 0) { 
+                writer.print(",");
+            }
+            writer.print(data[i]);
         }
 
-        writer.print(data[i]);
+        writer.println();
+        writer.close();
     }
-
-    writer.println();
-    writer.close();
-}
 }
