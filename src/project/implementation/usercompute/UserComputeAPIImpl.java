@@ -41,58 +41,36 @@ public class UserComputeAPIImpl implements UserComputeAPI{
             false,
             "Input source cannot be null",
             null);
-            }
+        }
 
         if (request.getEnd() == null) {
-            return new UserComputeResponseIm(
-            false,
-            "Output destination cannot be null",
-            null);
+            return new UserComputeResponseIm(false, "Output destination cannot be null", null);
         }
         try {
 
-            String inputPath =
-                    request.getSource().getIdentifier();
+            String inputPath = request.getSource().getIdentifier();
 
-            String outputPath =
-                    request.getEnd().getIdentifier();
+            String outputPath = request.getEnd().getIdentifier();
 
             int[] inputData = readInputFile(inputPath);
 
-            ComputeInput computeInput =
-                    new ComputeInputIm(inputData);
+            ComputeInput computeInput = new ComputeInputIm(inputData);
 
-            ComputeJobRequest computeRequest =
-                    new ComputeJobRequestIm(computeInput);
+            ComputeJobRequest computeRequest = new ComputeJobRequestIm(computeInput);
 
-            ComputeJobResponse computeResponse =
-                    computeApi.compute(computeRequest);
+            ComputeJobResponse computeResponse = computeApi.compute(computeRequest);
 
             if (!computeResponse.isSuccess()) {
-
-                return new UserComputeResponseIm(
-                        false,
-                        computeResponse.getMessage(),
-                        null);
+                return new UserComputeResponseIm(false,computeResponse.getMessage(),null);
             }
 
-            int[] outputData =
-                    computeResponse.getOutput().getData();
-
+            int[] outputData = computeResponse.getOutput().getData();
             writeOutputFile(outputPath, outputData);
-
-            return new UserComputeResponseIm(
-                    true,
-                    "Computation completed successfully",
-                    outputData);
+            return new UserComputeResponseIm(true, "Computation completed successfully", outputData);
 
         } 
         catch (Exception exception) {
-
-            return new UserComputeResponseIm(
-                    false,
-                    exception.getMessage(),
-                    null);
+          return new UserComputeResponseIm(false, exception.getMessage(), null);
         }
     }
 

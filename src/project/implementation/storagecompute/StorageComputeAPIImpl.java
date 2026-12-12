@@ -42,11 +42,8 @@ public class StorageComputeAPIImpl implements StorageComputeAPI {
                 "Transfer successful");
 
     }
-    catch (Exception e) {
-
-        return new StorageComputeResponseIm(
-                false,
-                e.getMessage());
+        catch (Exception e) {
+        return new StorageComputeResponseIm( false, e.getMessage());
+        }
     }
-}
 }
