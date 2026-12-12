@@ -19,14 +19,12 @@ import project.implementation.compute.ComputeInputIm;
 import project.implementation.compute.ComputeJobRequestIm;
 import project.implementation.storagecompute.StorageComputeAPIImpl;
 
-public class UserComputeAPIImpl implements UserComputeAPI {
+public class UserComputeAPIImpl implements UserComputeAPI{
 
     private final ComputeEngineAPI computeApi;
 
     public UserComputeAPIImpl() {
-        this.computeApi =
-                new ComputeEngineAPIImpl(
-                        new StorageComputeAPIImpl());
+        this.computeApi = new ComputeEngineAPIImpl(new StorageComputeAPIImpl());
     }
 
     @Override
@@ -121,7 +119,7 @@ public class UserComputeAPIImpl implements UserComputeAPI {
 
     private void writeOutputFile(String filePath,int[] data) throws Exception {
 
-    PrintWriter writer = new PrintWriter(new File(filePath));
+        PrintWriter writer = new PrintWriter(new File(filePath));
 
         for (int i = 0; i < data.length; i++) {
 
