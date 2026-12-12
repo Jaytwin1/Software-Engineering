@@ -19,7 +19,7 @@ import project.implementation.compute.ComputeInputIm;
 import project.implementation.compute.ComputeJobRequestIm;
 import project.implementation.storagecompute.StorageComputeAPIImpl;
 
-public class UserComputeAPIImpl implements UserComputeAPI{
+public class UserComputeAPIImpl implements UserComputeAPI {
 
     private final ComputeEngineAPI computeApi;
 
@@ -31,16 +31,16 @@ public class UserComputeAPIImpl implements UserComputeAPI{
     public UserComputeResponse process(UserComputeRequest request) {
         if (request == null) {
             return new UserComputeResponseIm(
-            false,
-            "Request cannot be null",
-            null);
+                    false,
+                    "Request cannot be null",
+                    null);
         }
 
         if (request.getSource() == null) {
             return new UserComputeResponseIm(
-            false,
-            "Input source cannot be null",
-            null);
+                    false,
+                    "Input source cannot be null",
+                    null);
         }
 
         if (request.getEnd() == null) {
@@ -61,16 +61,15 @@ public class UserComputeAPIImpl implements UserComputeAPI{
             ComputeJobResponse computeResponse = computeApi.compute(computeRequest);
 
             if (!computeResponse.isSuccess()) {
-                return new UserComputeResponseIm(false,computeResponse.getMessage(),null);
+                return new UserComputeResponseIm(false, computeResponse.getMessage(), null);
             }
 
             int[] outputData = computeResponse.getOutput().getData();
             writeOutputFile(outputPath, outputData);
             return new UserComputeResponseIm(true, "Computation completed successfully", outputData);
 
-        } 
-        catch (Exception exception) {
-          return new UserComputeResponseIm(false, exception.getMessage(), null);
+        } catch (Exception exception) {
+            return new UserComputeResponseIm(false, exception.getMessage(), null);
         }
     }
 
@@ -95,13 +94,13 @@ public class UserComputeAPIImpl implements UserComputeAPI{
         return result;
     }
 
-    private void writeOutputFile(String filePath,int[] data) throws Exception {
+    private void writeOutputFile(String filePath, int[] data) throws Exception {
 
         PrintWriter writer = new PrintWriter(new File(filePath));
 
         for (int i = 0; i < data.length; i++) {
 
-            if (i > 0) { 
+            if (i > 0) {
                 writer.print(",");
             }
             writer.print(data[i]);

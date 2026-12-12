@@ -8,42 +8,42 @@ import project.api.storagecompute.StorageComputeResponse;
 
 public class StorageComputeAPIImpl implements StorageComputeAPI {
 
-    public StorageComputeAPIImpl() { }
+    public StorageComputeAPIImpl() {
+    }
 
     @Override
     public StorageComputeResponse transfer(StorageComputeRequest request) {
 
-    if (request == null) {
-        return new StorageComputeResponseIm(
-                false,
-                "Request cannot be null");
-    }
+        if (request == null) {
+            return new StorageComputeResponseIm(
+                    false,
+                    "Request cannot be null");
+        }
 
-    if (request.getInput() == null) {
-        return new StorageComputeResponseIm(
-                false,
-                "Input cannot be null");
-    }
+        if (request.getInput() == null) {
+            return new StorageComputeResponseIm(
+                    false,
+                    "Input cannot be null");
+        }
 
-    if (request.getOutput() == null) {
-        return new StorageComputeResponseIm(
-                false,
-                "Output cannot be null");
-    }
+        if (request.getOutput() == null) {
+            return new StorageComputeResponseIm(
+                    false,
+                    "Output cannot be null");
+        }
 
-    try {
+        try {
 
-        int[] data = request.getInput().getData();
+            int[] data = request.getInput().getData();
 
-        request.getOutput().setData(data);
+            request.getOutput().setData(data);
 
-        return new StorageComputeResponseIm(
-                true,
-                "Transfer successful");
+            return new StorageComputeResponseIm(
+                    true,
+                    "Transfer successful");
 
-    }
-        catch (Exception e) {
-        return new StorageComputeResponseIm( false, e.getMessage());
+        } catch (Exception e) {
+            return new StorageComputeResponseIm(false, e.getMessage());
         }
     }
 }
