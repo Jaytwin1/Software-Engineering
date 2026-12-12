@@ -11,7 +11,7 @@ public class StorageComputeAPIImpl implements StorageComputeAPI {
     public StorageComputeAPIImpl() { }
 
     @Override
-public StorageComputeResponse transfer(StorageComputeRequest request) {
+    public StorageComputeResponse transfer(StorageComputeRequest request) {
 
     if (request == null) {
         return new StorageComputeResponseIm(
@@ -41,7 +41,8 @@ public StorageComputeResponse transfer(StorageComputeRequest request) {
                 true,
                 "Transfer successful");
 
-    } catch (Exception e) {
+    }
+    catch (Exception e) {
 
         return new StorageComputeResponseIm(
                 false,
