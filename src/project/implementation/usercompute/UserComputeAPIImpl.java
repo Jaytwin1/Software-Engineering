@@ -88,7 +88,8 @@ public class UserComputeAPIImpl implements UserComputeAPI {
                     "Computation completed successfully",
                     outputData);
 
-        } catch (Exception exception) {
+        } 
+        catch (Exception exception) {
 
             return new UserComputeResponseIm(
                     false,
