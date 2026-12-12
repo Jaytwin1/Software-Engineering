@@ -19,8 +19,23 @@ public class ComputeEngineAPIImpl implements ComputeEngineAPI {
     }
 
     @Override
-    public ComputeJobResponse compute(ComputeJobRequest request) {
+   public ComputeJobResponse compute(ComputeJobRequest request) {
 
+    if (request == null) {
+        return new ComputeJobResponseIm(
+                null,
+                false,
+                "Request cannot be null");
+    }
+
+    if (request.getInput() == null) {
+        return new ComputeJobResponseIm(
+                null,
+                false,
+                "Input cannot be null");
+    }
+
+    try {
         ComputeInput input = request.getInput();
         int[] inputData = input.getData();
 
@@ -40,6 +55,14 @@ public class ComputeEngineAPIImpl implements ComputeEngineAPI {
                 true,
                 "Factors calculated successfully");
     }
+    catch (Exception e) { 
+    return new ComputeJobResponseIm(
+            null,
+            false,
+            e.getMessage());
+
+    }
+}
 
     private void addFactors(int number, List<Integer> factorResults) {
 
@@ -62,4 +85,5 @@ public class ComputeEngineAPIImpl implements ComputeEngineAPI {
 
         return result;
     }
+    
 }

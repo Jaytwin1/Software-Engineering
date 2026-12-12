@@ -31,7 +31,26 @@ public class UserComputeAPIImpl implements UserComputeAPI {
 
     @Override
     public UserComputeResponse process(UserComputeRequest request) {
+if (request == null) {
+    return new UserComputeResponseIm(
+            false,
+            "Request cannot be null",
+            null);
+}
 
+if (request.getSource() == null) {
+    return new UserComputeResponseIm(
+            false,
+            "Input source cannot be null",
+            null);
+}
+
+if (request.getEnd() == null) {
+    return new UserComputeResponseIm(
+            false,
+            "Output destination cannot be null",
+            null);
+}
         try {
 
             String inputPath =
