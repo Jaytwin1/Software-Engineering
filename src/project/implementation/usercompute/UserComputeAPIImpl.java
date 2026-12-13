@@ -1,5 +1,11 @@
 package project.implementation.usercompute;
 
+import io.grpc.ManagedChannel;
+import io.grpc.ManagedChannelBuilder;
+
+import storagecompute.StorageCompute;
+import storagecompute.StorageComputeServiceGrpc;
+import project.implementation.storagecompute.StorageComputeGrpcClientImpl;
 import java.io.File;
 import java.io.PrintWriter;
 import java.util.ArrayList;
@@ -24,7 +30,7 @@ public class UserComputeAPIImpl implements UserComputeAPI {
     private final ComputeEngineAPI computeApi;
 
     public UserComputeAPIImpl() {
-        this.computeApi = new ComputeEngineAPIImpl(new StorageComputeAPIImpl());
+        this.computeApi = new ComputeEngineAPIImpl(new StorageComputeGrpcClientImpl());
     }
 
     @Override
@@ -52,7 +58,24 @@ public class UserComputeAPIImpl implements UserComputeAPI {
 
             String outputPath = request.getEnd().getIdentifier();
 
-            int[] inputData = readInputFile(inputPath);
+            ManagedChannel channel = ManagedChannelBuilder
+                    .forAddress("localhost", 50052)
+                    .usePlaintext()
+                    .build();
+
+            StorageComputeServiceGrpc.StorageComputeServiceBlockingStub storageStub = StorageComputeServiceGrpc
+                    .newBlockingStub(channel);
+
+            StorageCompute.ReadFileResponse storageResponse = storageStub.readFile(
+                    StorageCompute.ReadFileRequest
+                            .newBuilder()
+                            .setFilePath(inputPath)
+                            .build());
+
+            int[] inputData = storageResponse.getDataList()
+                    .stream()
+                    .mapToInt(Integer::intValue)
+                    .toArray();
 
             ComputeInput computeInput = new ComputeInputIm(inputData);
 
@@ -65,48 +88,22 @@ public class UserComputeAPIImpl implements UserComputeAPI {
             }
 
             int[] outputData = computeResponse.getOutput().getData();
-            writeOutputFile(outputPath, outputData);
+            StorageCompute.WriteFileResponse writeResponse = storageStub.writeFile(
+                    StorageCompute.WriteFileRequest
+                            .newBuilder()
+                            .setFilePath(outputPath)
+                            .setDelimiter(",")
+                            .addAllData(
+                                    java.util.Arrays.stream(outputData)
+                                            .boxed()
+                                            .toList())
+                            .build());
+
+            channel.shutdown();
             return new UserComputeResponseIm(true, "Computation completed successfully", outputData);
 
         } catch (Exception exception) {
             return new UserComputeResponseIm(false, exception.getMessage(), null);
         }
-    }
-
-    private int[] readInputFile(String filePath) throws Exception {
-
-        List<Integer> numbers = new ArrayList<>();
-
-        Scanner scanner = new Scanner(new File(filePath));
-
-        while (scanner.hasNextInt()) {
-            numbers.add(scanner.nextInt());
-        }
-
-        scanner.close();
-
-        int[] result = new int[numbers.size()];
-
-        for (int i = 0; i < numbers.size(); i++) {
-            result[i] = numbers.get(i);
-        }
-
-        return result;
-    }
-
-    private void writeOutputFile(String filePath, int[] data) throws Exception {
-
-        PrintWriter writer = new PrintWriter(new File(filePath));
-
-        for (int i = 0; i < data.length; i++) {
-
-            if (i > 0) {
-                writer.print(",");
-            }
-            writer.print(data[i]);
-        }
-
-        writer.println();
-        writer.close();
     }
 }

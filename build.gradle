@@ -1,12 +1,17 @@
-apply plugin: 'java'
-apply plugin: 'eclipse'
-
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'com.google.protobuf' version '0.9.4'
+}
 eclipse.project.name = 'ProjectNopon' 
 
 sourceSets {
 	main {
 	  java {
 		srcDirs = ['src']
+	  }
+	  proto{
+		srcDir 'src/proto'
 	  }
 	}
 	test {
@@ -24,8 +29,31 @@ dependencies {
     testImplementation('org.junit.jupiter:junit-jupiter:5.10.2')
 	testImplementation('org.mockito:mockito-core:5.10.0')
 	implementation('com.google.code.gson:gson:2.13.1')
+	implementation 'io.grpc:grpc-netty-shaded:1.69.0'
+    implementation 'io.grpc:grpc-protobuf:1.69.0'
+    implementation 'io.grpc:grpc-stub:1.69.0'
+	
+    implementation 'com.google.protobuf:protobuf-java:3.25.5'
+    compileOnly 'org.apache.tomcat:annotations-api:6.0.53'
 }
 
+protobuf {
+	protoc {
+		artifact = "com.google.protobuf:protoc:3.25.5"
+	}
+	plugins {
+		grpc {
+			artifact = 'io.grpc:protoc-gen-grpc-java:1.69.0'
+		}
+	}
+	generateProtoTasks {
+		all().each { task ->
+			task.plugins {
+				grpc {}
+			}
+		}
+	}
+}
 test {
 	
     useJUnitPlatform()

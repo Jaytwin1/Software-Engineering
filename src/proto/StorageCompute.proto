@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package storagecompute;
+
+service StorageComputeService {
+
+  rpc ReadFile(ReadFileRequest)
+      returns (ReadFileResponse);
+
+  rpc WriteFile(WriteFileRequest)
+      returns (WriteFileResponse);
+}
+
+message ReadFileRequest {
+  string filePath = 1;
+}
+
+message ReadFileResponse {
+  bool success = 1;
+
+  string message = 2;
+
+  repeated int32 data = 3;
+}
+
+message WriteFileRequest {
+  string filePath = 1;
+
+  repeated int32 data = 2;
+
+  string delimiter = 3;
+}
+
+message WriteFileResponse {
+  bool success = 1;
+
+  string message = 2;
+}
