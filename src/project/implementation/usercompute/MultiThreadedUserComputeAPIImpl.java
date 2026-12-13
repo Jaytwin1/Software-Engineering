@@ -93,7 +93,8 @@ public class MultiThreadedUserComputeAPIImpl
                     "Success",
                     outputData);
 
-        } catch (Exception e) {
+        } 
+        catch (Exception e) {
 
             return new UserComputeResponseIm(
                     false,
