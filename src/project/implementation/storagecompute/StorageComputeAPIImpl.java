@@ -39,8 +39,7 @@ public class StorageComputeAPIImpl implements StorageComputeAPI {
             request.getOutput().setData(data);
 
             return new StorageComputeResponseIm(true, "Transfer successful");
-        } 
-        catch (Exception e) {
+        } catch (Exception e) {
             return new StorageComputeResponseIm(false, e.getMessage());
         }
     }
