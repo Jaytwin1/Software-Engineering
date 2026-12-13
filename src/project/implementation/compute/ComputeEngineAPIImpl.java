@@ -35,15 +35,11 @@ public class ComputeEngineAPIImpl implements ComputeEngineAPI {
         try {
             ComputeInput input = request.getInput();
             int[] inputData = input.getData();
-
             List<Integer> factorResults = new ArrayList<>();
-
-            for (int number : inputData) {
+            for (int number : inputData){
                 addFactors(number, factorResults);
             }
-
             int[] outputData = convertToArray(factorResults);
-
             ComputeOutput output = new ComputeOutputIm();
             output.setData(outputData);
             return new ComputeJobResponseIm(output, true, "Factors calculated successfully");
