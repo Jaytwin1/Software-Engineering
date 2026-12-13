@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package usercompute;
+
+service UserComputeService {
+
+  rpc Process (UserComputeRequest)
+      returns (UserComputeResponse);
+}
+
+message UserComputeRequest {
+  string inputPath = 1;
+  string outputPath = 2;
+  string delimiter = 3;
+}
+
+message UserComputeResponse {
+  bool success = 1;
+  string message = 2;
+}
