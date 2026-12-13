@@ -68,18 +68,13 @@ public class MultiThreadedUserComputeAPIImpl extends UserComputeAPIBase implemen
                     results.add(value);
                 }
             }
-
             threadPool.shutdown();
-
             int[] outputData = new int[results.size()];
-
             for (int i = 0; i < results.size(); i++) {
                 outputData[i] = results.get(i);
             }
             writeOutputFile(outputPath, outputData);
-
             return new UserComputeResponseIm( true, "Success", outputData);
-
         } 
         catch (Exception e) {
 
