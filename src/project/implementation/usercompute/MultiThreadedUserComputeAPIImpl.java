@@ -75,8 +75,7 @@ public class MultiThreadedUserComputeAPIImpl extends UserComputeAPIBase implemen
             }
             writeOutputFile(outputPath, outputData);
             return new UserComputeResponseIm( true, "Success", outputData);
-        } 
-        catch (Exception e) {
+        } catch (Exception e) {
 
             return new UserComputeResponseIm(false, e.getMessage(), null);
         }
