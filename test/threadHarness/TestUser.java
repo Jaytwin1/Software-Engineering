@@ -16,16 +16,10 @@ public class TestUser {
 	public TestUser(UserComputeAPI coordinator) {
 		this.coordinator = coordinator;
 	}
-
 	public void run(String outputPath) {
 		String delimiter = ";";
-		String inputPath = "test" + File.separatorChar + "testInputFile.test";
-
-		UserComputeRequest request = new UserComputeRequestIm(
-				new InputSourceIm(inputPath),
-				new OutputEndIm(outputPath),
-				delimiter);
-
+		String inputPath = "test" + File.separatorChar + "TestInputFile.test";
+		UserComputeRequest request = new UserComputeRequestIm(new InputSourceIm(inputPath), new OutputEndIm(outputPath), delimiter);
 		coordinator.process(request);
 	}
 }
