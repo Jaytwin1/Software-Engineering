@@ -18,17 +18,14 @@ import project.implementation.compute.ComputeJobRequestIm;
 import project.implementation.compute.ComputeEngineAPIImpl;
 import project.implementation.storagecompute.StorageComputeAPIImpl;
 
-public class MultiThreadedUserComputeAPIImpl
-        extends UserComputeAPIBase
-        implements UserComputeAPI {
+public class MultiThreadedUserComputeAPIImpl extends UserComputeAPIBase implements UserComputeAPI {
 
     private static final int MAX_THREADS = 4;
 
     private final ComputeEngineAPI computeApi;
 
     public MultiThreadedUserComputeAPIImpl() {
-        computeApi = new ComputeEngineAPIImpl(
-                new StorageComputeAPIImpl());
+        computeApi = new ComputeEngineAPIImpl(new StorageComputeAPIImpl());
     }
 
     @Override
@@ -51,17 +48,13 @@ public class MultiThreadedUserComputeAPIImpl
                 futures.add(
                         threadPool.submit(() -> {
 
-                            ComputeInput computeInput = new ComputeInputIm(
-                                    new int[] { value });
+                            ComputeInput computeInput = new ComputeInputIm(new int[] { value });
 
-                            ComputeJobRequest computeRequest = new ComputeJobRequestIm(
-                                    computeInput);
+                            ComputeJobRequest computeRequest = new ComputeJobRequestIm(computeInput);
 
-                            ComputeJobResponse response = computeApi.compute(
-                                    computeRequest);
+                            ComputeJobResponse response = computeApi.compute(computeRequest);
 
-                            return response.getOutput()
-                                    .getData();
+                            return response.getOutput().getData();
                         }));
             }
 
@@ -83,23 +76,14 @@ public class MultiThreadedUserComputeAPIImpl
             for (int i = 0; i < results.size(); i++) {
                 outputData[i] = results.get(i);
             }
+            writeOutputFile(outputPath, outputData);
 
-            writeOutputFile(
-                    outputPath,
-                    outputData);
-
-            return new UserComputeResponseIm(
-                    true,
-                    "Success",
-                    outputData);
+            return new UserComputeResponseIm( true, "Success", outputData);
 
         } 
         catch (Exception e) {
 
-            return new UserComputeResponseIm(
-                    false,
-                    e.getMessage(),
-                    null);
+            return new UserComputeResponseIm(false, e.getMessage(), null);
         }
     }
 }
