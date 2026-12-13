@@ -1,4 +1,4 @@
-package threadHarness;
+package threadharness;
 
 import java.io.File;
 import java.io.IOException;
@@ -73,9 +73,9 @@ public class TestMultiUser {
 		Assertions.assertEquals(singleThreaded, multiThreaded);
 	}
 
-	private List<String> loadAllOutput(String prefix, int nThreads) throws IOException {
+	private List<String> loadAllOutput(String prefix, int nthreads) throws IOException {
 		List<String> result = new ArrayList<>();
-		for (int i = 0; i < nThreads; i++) {
+		for (int i = 0; i < nthreads; i++) {
 			File multiThreadedOut = new File(prefix + i);
 			result.addAll(Files.readAllLines(multiThreadedOut.toPath()));
 		}

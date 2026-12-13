@@ -47,7 +47,7 @@ public class ComputeEngineAPIImpl implements ComputeEngineAPI {
             ComputeOutput output = new ComputeOutputIm();
             output.setData(outputData);
             return new ComputeJobResponseIm(output, true, "Factors calculated successfully");
-        } 
+        }
         catch (Exception e) {
             return new ComputeJobResponseIm(null, false, e.getMessage());
 
